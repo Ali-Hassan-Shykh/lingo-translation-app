@@ -1,43 +1,58 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Syne, Space_Mono } from 'next/font/google'
 import './globals.css'
 
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const syne = Syne({
+  variable: '--font-syne',
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+})
+const spaceMono = Space_Mono({
+  variable: '--font-space-mono',
+  subsets: ['latin'],
+  weight: ['400', '700'],
 })
 
+const siteUrl = 'https://lingo-ai.vercel.app'
+
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'Lingo — AI-Powered Real-Time Bluetooth Translation App',
+    template: '%s | Lingo',
   },
+  description:
+    'Lingo — AI-powered real-time Bluetooth translation app. Translate any language instantly through your earbuds. Free to start.',
+  keywords: [
+    'real-time translation app',
+    'AI translator earbuds',
+    'Bluetooth translator',
+    'language translation online free',
+    'Lingo AI',
+  ],
+  authors: [{ name: 'Lingo' }],
+  alternates: { canonical: siteUrl },
+  openGraph: {
+    type: 'website',
+    url: siteUrl,
+    title: 'Lingo — Break Every Language Barrier, Instantly',
+    description:
+      'AI-powered real-time Bluetooth translation app. Translate any language instantly through your earbuds. Free to start.',
+    siteName: 'Lingo',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Lingo — Break Every Language Barrier, Instantly',
+    description:
+      'AI-powered real-time Bluetooth translation app. Translate any language instantly through your earbuds.',
+  },
+  generator: 'v0.app',
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
+  colorScheme: 'dark',
+  themeColor: '#060814',
 }
 
 export default function RootLayout({
@@ -46,7 +61,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      className={`dark ${syne.variable} ${spaceMono.variable} bg-background`}
+    >
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
